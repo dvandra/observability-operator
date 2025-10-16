@@ -115,13 +115,13 @@ func (o observabilityInstallerController) Reconcile(ctx context.Context, request
 		reconcileErr := reconciler.Reconcile(ctx, o.client, o.scheme)
 		// handle creation / update errors that can happen due to a stale cache by
 		// retrying after some time.
-		if apierrors.IsAlreadyExists(err) || apierrors.IsConflict(err) {
+		if apierrors.IsAlreadyExists(reconcileErr) || apierrors.IsConflict(reconcileErr) {
 			o.logger.V(1).Info("skipping reconcile error", "err", reconcileErr)
 			return ctrl.Result{RequeueAfter: 2 * time.Second}, nil
 		}
 		if reconcileErr != nil {
 			o.logger.Error(reconcileErr, "Failed to reconcile")
-			return o.updateStatus(ctx, instance, err), err
+			return o.updateStatus(ctx, instance, reconcileErr), reconcileErr
 		}
 	}
 

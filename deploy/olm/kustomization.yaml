@@ -12,8 +12,8 @@ resources:
 
 images:
 - name: observability-operator
-  newName: observability-operator
-  newTag: 1.2.0
+  newName: quay.io/dvandra/observability-operator
+  newTag: v7
 
 patches:
 - patch: |-
